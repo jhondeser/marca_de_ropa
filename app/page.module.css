@@ -1,0 +1,409 @@
+/* ================= HERO ================= */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.heroMedia {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 68%;
+  z-index: -1;
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: 50% center;
+  filter: contrast(1.05);
+  transition: opacity 0.9s var(--ease);
+}
+
+.heroLight {
+  opacity: 0;
+}
+
+:global([data-theme="light"]) .heroLight {
+  opacity: 1;
+}
+
+:global([data-theme="light"]) .heroDark {
+  opacity: 0;
+}
+
+/* Funde la foto con el negro por la izquierda y abajo */
+.heroMedia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--bg) 0%, rgba(var(--bg-rgb), 0.75) 14%, rgba(var(--bg-rgb), 0) 42%),
+    linear-gradient(0deg, var(--bg) 0%, rgba(var(--bg-rgb), 0) 22%);
+}
+
+.heroContent {
+  position: relative;
+  padding: 8rem var(--pad-x) 6rem;
+  max-width: 40rem;
+  animation: rise 1.1s var(--ease) both;
+}
+
+.badge {
+  width: clamp(220px, 26vw, 360px);
+  height: auto;
+  filter: var(--badge-shadow);
+}
+
+.claim {
+  margin: 1.6rem 0 0;
+  max-width: 22rem;
+  line-height: 2;
+}
+
+.sparkle {
+  display: block;
+  margin: 2.4rem 0 2.6rem;
+  color: var(--silver-dim);
+  animation: pulse 3.5s ease-in-out infinite;
+}
+
+.scrollHint {
+  position: absolute;
+  left: 50%;
+  bottom: 2rem;
+  width: 1px;
+  height: 56px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.scrollHint span {
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 1px;
+  height: 40%;
+  background: var(--silver);
+  animation: drip 2.2s var(--ease) infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.9) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(45deg);
+  }
+}
+
+@keyframes drip {
+  to {
+    top: 110%;
+  }
+}
+
+/* Pantallas estrechas: texto arriba, foto debajo, entera (en ambos modos) */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+  }
+
+  .heroContent {
+    order: 1;
+    max-width: none;
+    padding-top: 8.5rem;
+    padding-bottom: 1rem;
+  }
+
+  .heroMedia {
+    order: 2;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 85svh;
+  }
+
+  .heroMedia::after {
+    background:
+      linear-gradient(180deg, var(--bg) 0%, rgba(var(--bg-rgb), 0) 18%),
+      linear-gradient(0deg, var(--bg) 0%, rgba(var(--bg-rgb), 0) 18%);
+  }
+
+  .heroImage,
+  .heroLight {
+    object-position: center;
+  }
+
+  .scrollHint {
+    display: none;
+  }
+}
+
+/* ================= MANIFIESTO ================= */
+
+.manifesto {
+  position: relative;
+  padding: clamp(5rem, 12vw, 10rem) var(--pad-x);
+  border-top: 1px solid rgba(var(--tint), 0.05);
+  overflow: hidden;
+}
+
+.manifestoMark {
+  position: absolute;
+  right: -6%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(70vw, 1000px);
+  height: auto;
+  opacity: 0.08;
+  filter: var(--mark-filter);
+  pointer-events: none;
+}
+
+/* El logo de fondo aparece más despacio que el texto */
+.manifestoMarkWrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition-duration: 2.2s !important;
+}
+
+.manifestoText {
+  position: relative;
+  max-width: 40rem;
+}
+
+.quote {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin: 1.6rem 0 2.2rem;
+}
+
+.textLink {
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  font-size: 0.75rem;
+  color: var(--silver);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.4rem;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+  white-space: nowrap;
+}
+
+.textLink:hover {
+  color: var(--white);
+  border-color: var(--rojo-pulso);
+}
+
+/* ================= DROP 01 ================= */
+
+.drop {
+  padding: clamp(4rem, 9vw, 7rem) var(--pad-x) clamp(5rem, 10vw, 8rem);
+}
+
+.dropHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.dropTitle {
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  margin-top: 1rem;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= TRES RAÍCES ================= */
+
+.pillars {
+  padding: clamp(4rem, 9vw, 7rem) var(--pad-x);
+  border-top: 1px solid rgba(var(--tint), 0.05);
+}
+
+.pillarList {
+  list-style: none;
+  margin: 3rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 clamp(1.5rem, 3vw, 3rem);
+}
+
+.pillar {
+  padding: 2.4rem 0 1rem;
+  border-top: 1px solid var(--line);
+  /* incluye la aparición al hacer scroll (.reveal) */
+  transition: border-color 0.5s var(--ease), opacity 1s var(--ease), transform 1s var(--ease);
+}
+
+.pillar:hover {
+  border-color: var(--white);
+}
+
+.numeral {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 300;
+  font-size: 3.2rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--silver-dim);
+  transition: color 0.5s var(--ease), text-shadow 0.5s var(--ease);
+}
+
+/* La luz aparece al pasar por encima: oscuridad que se enciende */
+/* Al aparecer, cada número se enciende un instante y vuelve a la sombra */
+.pillar:global(.is-visible) .numeral {
+  animation: encender 1.8s var(--ease) calc(var(--delay, 0ms) + 350ms);
+}
+
+@keyframes encender {
+  0%,
+  100% {
+    color: transparent;
+    text-shadow: none;
+  }
+  35% {
+    color: var(--white);
+    text-shadow: 0 0 24px rgba(var(--tint), 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillar:global(.is-visible) .numeral {
+    animation: none;
+  }
+}
+
+.pillar:hover .numeral {
+  color: var(--white);
+  text-shadow: 0 0 24px rgba(var(--tint), 0.45);
+}
+
+.pillarTitle {
+  margin: 1.4rem 0 0.9rem;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 1.15rem;
+  color: var(--white);
+}
+
+.pillarText {
+  margin: 0;
+  color: var(--silver-dim);
+  max-width: 24rem;
+}
+
+@media (max-width: 1100px) {
+  .pillarList {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem clamp(1.5rem, 3vw, 3rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .pillarList {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= CIERRE ================= */
+
+.closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.6rem;
+  padding: clamp(5rem, 12vw, 9rem) var(--pad-x);
+  border-top: 1px solid rgba(var(--tint), 0.05);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Haz de luz que cae desde arriba, como por un vitral */
+.closing::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -10%;
+  left: 50%;
+  width: min(900px, 120vw);
+  height: 130%;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(ellipse 30% 55% at 50% 0%, rgba(var(--tint), 0.16), transparent 70%),
+    conic-gradient(from 180deg at 50% 0%, transparent 160deg, rgba(var(--tint), 0.05) 172deg,
+      transparent 176deg, rgba(var(--tint), 0.07) 180deg, transparent 184deg,
+      rgba(var(--tint), 0.05) 188deg, transparent 200deg);
+  animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.closingSparkle {
+  color: var(--silver-dim);
+  animation: pulse 3.5s ease-in-out infinite;
+}
+
+.closingTitle {
+  font-size: clamp(2.2rem, 5.5vw, 4.6rem);
+}
+
+.closingTitle span {
+  display: inline-block;
+  color: var(--accent);
+  text-shadow: 0 0 40px rgba(var(--tint), 0.35);
+}
+
+.closing :global(.btn) {
+  margin-top: 1.2rem;
+}

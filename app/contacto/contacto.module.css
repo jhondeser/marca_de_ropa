@@ -1,0 +1,252 @@
+.page {
+  padding: 8.5rem var(--pad-x) clamp(5rem, 10vw, 8rem);
+}
+
+.header {
+  max-width: 44rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.heading {
+  font-size: clamp(2.6rem, 6vw, 5rem);
+}
+
+.lead {
+  margin: 1.6rem 0 0;
+  max-width: 34rem;
+  font-size: 1.05rem;
+  color: var(--silver-dim);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Canales ---------- */
+
+.channels {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.channel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.channelIcon {
+  color: var(--silver-dim);
+  transition: color 0.4s var(--ease), filter 0.4s var(--ease);
+}
+
+.channel:hover .channelIcon {
+  color: var(--white);
+  filter: drop-shadow(0 0 10px rgba(var(--tint), 0.45));
+}
+
+.channelValue {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  color: var(--white);
+}
+
+.channelNote {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--silver-dim);
+}
+
+.arrow {
+  font-size: 1.2rem;
+  color: var(--silver-dim);
+  transition: transform 0.35s var(--ease), color 0.35s var(--ease);
+}
+
+.channel:hover .arrow {
+  color: var(--white);
+  transform: translate(3px, -3px);
+}
+
+/* ---------- Formulario ---------- */
+
+.formWrap {
+  padding: clamp(1.8rem, 3vw, 2.6rem);
+  border: 1px solid var(--line);
+  background: rgba(var(--tint), 0.015);
+}
+
+.formTitle {
+  margin: 0 0 1.8rem;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 1.2rem;
+  color: var(--white);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.field legend {
+  padding: 0;
+  margin-bottom: 0.7rem;
+}
+
+.field input[type="text"],
+.field textarea {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0.7rem 0;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 300;
+  resize: vertical;
+  transition: border-color 0.3s var(--ease);
+}
+
+.field textarea {
+  border: 1px solid var(--line);
+  padding: 0.9rem 1rem;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--silver-dim);
+  opacity: 0.7;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--white);
+}
+
+.reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.reason {
+  position: relative;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+  cursor: pointer;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+.reason input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reason:hover {
+  color: var(--white);
+  border-color: var(--silver);
+}
+
+.reason:has(input:focus-visible) {
+  outline: 1px solid var(--white);
+  outline-offset: 2px;
+}
+
+.reasonActive,
+.reasonActive:hover {
+  background: var(--silver);
+  border-color: var(--silver);
+  color: var(--bg);
+}
+
+.error {
+  margin: -0.4rem 0 0;
+  font-size: 0.88rem;
+  color: var(--white);
+  border-left: 2px solid var(--white);
+  padding-left: 0.8rem;
+}
+
+.notice {
+  margin: -0.4rem 0 0;
+  font-size: 0.88rem;
+  color: var(--silver-dim);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.actions :global(.btn) {
+  flex: 1 1 17rem;
+  white-space: nowrap;
+  letter-spacing: 0.2em;
+  justify-content: space-between;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.primary {
+  background: var(--silver) !important;
+  color: var(--bg) !important;
+  border-color: var(--silver) !important;
+}
+
+.primary:hover {
+  background: var(--white) !important;
+}
+
+.small {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--silver-dim);
+}
+
+@media (max-width: 600px) {
+  .actions :global(.btn) {
+    letter-spacing: 0.16em;
+    padding: 1rem 1.2rem;
+  }
+}

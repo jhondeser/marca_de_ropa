@@ -1,0 +1,125 @@
+.card {
+  display: block;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--bg-soft);
+  border: 1px solid rgba(var(--tint), 0.06);
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.8s var(--ease), opacity 0.6s var(--ease), filter 0.8s var(--ease);
+}
+
+.card:hover .image {
+  transform: scale(1.04);
+}
+
+/* Noche / Día según el tema: cada capa lleva su par de fotos */
+.layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.6s var(--ease);
+}
+
+.onlyLight {
+  opacity: 0;
+}
+
+:global([data-theme="light"]) .onlyLight {
+  opacity: 1;
+}
+
+:global([data-theme="light"]) .onlyDark {
+  opacity: 0;
+}
+
+/* Segunda foto al pasar el ratón */
+.hover {
+  opacity: 0;
+}
+
+.card:hover .hover {
+  opacity: 1;
+}
+
+.card:hover .main {
+  opacity: 0;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--silver-dim);
+  background:
+    radial-gradient(circle at 50% 40%, rgba(var(--tint), 0.04), transparent 60%),
+    repeating-linear-gradient(135deg, transparent 0 14px, rgba(var(--tint), 0.015) 14px 15px);
+}
+
+.badge {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  padding: 0.35rem 0.7rem;
+  background: rgba(var(--bg-rgb), 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.62rem;
+  color: var(--silver);
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-top: 1.1rem;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 1rem;
+  color: var(--white);
+}
+
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+
+.colorNames {
+  margin-left: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--silver-dim);
+}
+
+.price {
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}

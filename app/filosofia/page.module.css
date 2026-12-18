@@ -1,0 +1,259 @@
+/* ================= APERTURA ================= */
+
+.opening {
+  position: relative;
+  min-height: 92svh;
+  display: flex;
+  align-items: center;
+  padding: 9rem var(--pad-x) 5rem;
+  overflow: hidden;
+}
+
+.openingMark {
+  position: absolute;
+  right: -8%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(78vw, 1150px);
+  height: auto;
+  opacity: 0.06;
+  filter: var(--mark-filter);
+  pointer-events: none;
+}
+
+.openingText {
+  position: relative;
+  max-width: 44rem;
+  animation: rise 1.1s var(--ease) both;
+}
+
+.openingTitle {
+  font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+}
+
+.intro {
+  margin: 2.2rem 0 0;
+  max-width: 34rem;
+  font-size: 1.05rem;
+  color: var(--silver-dim);
+}
+
+.thesis {
+  margin: 2.4rem 0 0;
+  padding-left: 1.4rem;
+  border-left: 1px solid var(--line);
+  max-width: 32rem;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 300;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  color: var(--white);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ================= CAPÍTULOS ================= */
+
+.chapters {
+  padding: 0 var(--pad-x);
+  /* clip (no hidden) para no romper el número fijo de cada capítulo */
+  overflow-x: clip;
+}
+
+.chapter {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 2fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(4rem, 9vw, 7rem) 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Las venas nacen en el borde de la pantalla, no en el del texto */
+.chapterVenas {
+  right: calc(-1 * var(--pad-x)) !important;
+}
+
+.chapterHead {
+  align-self: start;
+  position: sticky;
+  top: 6rem;
+}
+
+.numeral {
+  display: block;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 300;
+  font-size: clamp(4.5rem, 10vw, 8rem);
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--silver-dim);
+  transition: color 1.4s var(--ease) 0.3s, text-shadow 1.4s var(--ease) 0.3s,
+    -webkit-text-stroke-color 1.4s var(--ease) 0.3s;
+}
+
+/* El número se enciende cuando el capítulo entra en pantalla */
+:global(.is-visible) .numeral {
+  color: var(--white);
+  -webkit-text-stroke-color: var(--white);
+  text-shadow: 0 0 34px rgba(var(--tint), 0.35);
+}
+
+.chapterTitle {
+  margin: 1.4rem 0 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  color: var(--white);
+}
+
+.chapterBody {
+  max-width: 38rem;
+}
+
+.chapterBody p {
+  margin: 0 0 1.4rem;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.85;
+}
+
+.chapterBody .line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1.4rem 0 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  color: var(--white);
+}
+
+@media (max-width: 800px) {
+  .chapter {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* Las venas nacen en el borde de la pantalla, no en el del texto */
+.chapterVenas {
+  right: calc(-1 * var(--pad-x)) !important;
+}
+
+.chapterHead {
+    position: static;
+  }
+}
+
+/* ================= MEMENTO ================= */
+
+.memento {
+  margin: clamp(2rem, 6vw, 5rem) var(--pad-x) 0;
+  padding: clamp(4rem, 9vw, 7rem) 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.mementoPair {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  flex-wrap: wrap;
+}
+
+.latin {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: clamp(1.8rem, 4.2vw, 3.4rem);
+  line-height: 1.1;
+}
+
+/* Muerte en sombra, vida en luz */
+.mementoDark .latin {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--silver-dim);
+}
+
+.mementoLight .latin {
+  color: var(--accent);
+  text-shadow: 0 0 40px rgba(var(--tint), 0.3);
+}
+
+.mementoDivider {
+  color: var(--silver-dim);
+  display: flex;
+}
+
+.mementoText {
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+  max-width: 36rem;
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+@media (max-width: 800px) {
+  .mementoPair {
+    flex-direction: column;
+  }
+}
+
+/* ================= CIERRE ================= */
+
+.closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.6rem;
+  padding: clamp(5rem, 12vw, 9rem) var(--pad-x);
+}
+
+.closingTitle {
+  font-size: clamp(2.2rem, 5.5vw, 4.6rem);
+}
+
+.closingTitle span {
+  color: var(--accent);
+  text-shadow: 0 0 40px rgba(var(--tint), 0.35);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1.2rem;
+}
+
+.textLink {
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  font-size: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.4rem;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.textLink:hover {
+  color: var(--white);
+  border-color: var(--rojo-pulso);
+}
